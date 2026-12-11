@@ -15,10 +15,11 @@ main() {
     exit 1
     }
 
-  [ -n "${GIT_PERSONAL_ACCESS_TOKEN:-}" ] || die "token GitHub absent (Mon compte → Git)"
-  git config --global credential.https://github.com.helper \
-    '!f() { echo username=x-access-token; echo "password=$GIT_PERSONAL_ACCESS_TOKEN"; }; f'
-
+  if [ -n "${GIT_PERSONAL_ACCESS_TOKEN:-}" ]; then
+    git config --global credential.https://github.com.helper \
+      '!f() { echo username=x-access-token; echo "password=$GIT_PERSONAL_ACCESS_TOKEN"; }; f'
+  fi
+  
   if [ -n "${GIT_REPOSITORY:-}" ]; then
     local dir
     dir="$HOME/work/$(basename "$GIT_REPOSITORY" .git)"
